@@ -2077,20 +2077,41 @@ function TopBar() {
           ]),
         ]),
         Row({ gap: 10, className: "doc-actions" }, [
-          Button({
-            text: "Menu",
-            variant: "secondary",
-            className: "drawer-toggle",
-            onClick: () => setDrawerOpen(true),
-          }),
-          Button({
-            text: darkTheme() ? "Light mode" : "Dark mode",
-            variant: "secondary",
-            className: "theme-toggle",
-            "aria-label": darkTheme() ? "Switch to light theme" : "Switch to dark theme",
-            "aria-pressed": darkTheme(),
-            onClick: toggleTheme,
-          }),
+          RawElement(
+            "button",
+            {
+              type: "button",
+              className: "doc-button doc-button-secondary icon-button drawer-toggle",
+              "aria-label": "Open documentation menu",
+              title: "Open menu",
+              onClick: () => setDrawerOpen(true),
+            },
+            [
+              RawElement("span", {
+                className: "control-icon menu-icon",
+                "aria-hidden": "true",
+              }),
+            ],
+          ),
+          RawElement(
+            "button",
+            {
+              type: "button",
+              className: "doc-button doc-button-secondary icon-button theme-toggle",
+              "aria-label": darkTheme()
+                ? "Switch to light theme"
+                : "Switch to dark theme",
+              title: darkTheme() ? "Switch to light theme" : "Switch to dark theme",
+              "aria-pressed": darkTheme(),
+              onClick: toggleTheme,
+            },
+            [
+              RawElement("span", {
+                className: `control-icon theme-icon ${darkTheme() ? "theme-icon-sun" : "theme-icon-moon"}`,
+                "aria-hidden": "true",
+              }),
+            ],
+          ),
           LinkButton({
             href: "https://www.npmjs.com/package/@neuralumina/lumina-ui",
             label: "npm",

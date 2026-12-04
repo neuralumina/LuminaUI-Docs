@@ -1569,6 +1569,91 @@ body {
   }
 }
 
+.icon-button {
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.control-icon {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+
+.menu-icon {
+  background:
+    linear-gradient(currentColor, currentColor) center 4px / 18px 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center 9px / 18px 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center 14px / 18px 2px no-repeat;
+  color: #334155;
+}
+
+.theme-icon {
+  color: #334155;
+}
+
+.theme-icon-moon::before {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border: 1.8px solid currentColor;
+  border-radius: 50%;
+  content: "";
+}
+
+.theme-icon-moon::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--docs-paper);
+  box-shadow: -2px 2px 0 0 var(--docs-paper);
+  content: "";
+}
+
+.theme-icon-sun::before {
+  position: absolute;
+  inset: 5px;
+  border: 1.8px solid currentColor;
+  border-radius: 50%;
+  content: "";
+}
+
+.theme-icon-sun::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(currentColor, currentColor) center top / 2px 3px no-repeat,
+    linear-gradient(currentColor, currentColor) center bottom / 2px 3px no-repeat,
+    linear-gradient(currentColor, currentColor) left center / 3px 2px no-repeat,
+    linear-gradient(currentColor, currentColor) right center / 3px 2px no-repeat,
+    linear-gradient(45deg, transparent calc(50% - 1px), currentColor calc(50% - 1px), currentColor calc(50% + 1px), transparent calc(50% + 1px)) left 2px top 2px / 5px 5px no-repeat,
+    linear-gradient(-45deg, transparent calc(50% - 1px), currentColor calc(50% - 1px), currentColor calc(50% + 1px), transparent calc(50% + 1px)) right 2px top 2px / 5px 5px no-repeat,
+    linear-gradient(-45deg, transparent calc(50% - 1px), currentColor calc(50% - 1px), currentColor calc(50% + 1px), transparent calc(50% + 1px)) left 2px bottom 2px / 5px 5px no-repeat,
+    linear-gradient(45deg, transparent calc(50% - 1px), currentColor calc(50% - 1px), currentColor calc(50% + 1px), transparent calc(50% + 1px)) right 2px bottom 2px / 5px 5px no-repeat;
+  content: "";
+}
+
+:root[data-theme="dark"] .control-icon {
+  color: #e8edf7;
+}
+
+@media (max-width: 640px) {
+  .icon-button {
+    flex: 0 0 42px;
+  }
+}
+
 /* Refined card system: calm surfaces, clear content hierarchy, and consistent depth. */
 .highlight-grid,
 .stats-grid,

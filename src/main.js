@@ -22,7 +22,12 @@ const [activeTarget, setActiveTarget, subscribeActiveTarget] =
 const [drawerOpen, setDrawerOpen, subscribeDrawerOpen] = useState(false);
 const [searchTerm, setSearchTerm, subscribeSearchTerm] = useState("");
 const [toast, setToast, subscribeToast] = useState(null);
+const [darkTheme, setDarkTheme, subscribeDarkTheme] = useState(
+  localStorage.getItem("luminaui-docs-theme") === "dark",
+);
 const subscribedUpdates = new WeakSet();
+
+document.documentElement.dataset.theme = darkTheme() ? "dark" : "light";
 
 const packageName = packageInfo.name;
 const packageVersion = packageInfo.version;
@@ -1505,7 +1510,18 @@ function bindState(forceUpdate) {
   subscribeDrawerOpen(forceUpdate);
   subscribeSearchTerm(forceUpdate);
   subscribeToast(forceUpdate);
+  subscribeDarkTheme(forceUpdate);
   subscribedUpdates.add(forceUpdate);
+}
+
+function toggleTheme() {
+  const nextTheme = !darkTheme();
+  setDarkTheme(nextTheme);
+  document.documentElement.dataset.theme = nextTheme ? "dark" : "light";
+  localStorage.setItem("luminaui-docs-theme", nextTheme ? "dark" : "light");
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute("content", nextTheme ? "#101623" : "#0f8f67");
 }
 
 function notify(message) {
@@ -2066,6 +2082,14 @@ function TopBar() {
             variant: "secondary",
             className: "drawer-toggle",
             onClick: () => setDrawerOpen(true),
+          }),
+          Button({
+            text: darkTheme() ? "Light mode" : "Dark mode",
+            variant: "secondary",
+            className: "theme-toggle",
+            "aria-label": darkTheme() ? "Switch to light theme" : "Switch to dark theme",
+            "aria-pressed": darkTheme(),
+            onClick: toggleTheme,
           }),
           LinkButton({
             href: "https://www.npmjs.com/package/@neuralumina/lumina-ui",

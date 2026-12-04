@@ -237,6 +237,39 @@ textarea {
   height: 100%;
 }
 
+.widget-prop-list {
+  min-width: 0;
+  padding-top: 9px;
+  border-top: 1px solid #e6ebf2;
+}
+
+.widget-prop {
+  min-width: 0;
+  align-items: flex-start;
+}
+
+.widget-prop-name {
+  flex: 0 0 auto;
+  padding: 2px 5px;
+  border: 1px solid #d9e2ee;
+  border-radius: 5px;
+  background: #f7f9fc;
+  color: #24435f;
+  font-family:
+    "SFMono-Regular",
+    Consolas,
+    "Liberation Mono",
+    Menlo,
+    monospace;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.widget-prop-description {
+  min-width: 0;
+  font-size: 12px !important;
+}
+
 .widget-family {
   padding-top: 10px;
 }

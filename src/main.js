@@ -1540,7 +1540,7 @@ function RawElement(tag, props = {}, children = []) {
   return { tag, props, children };
 }
 
-function LinkButton({ href, label, variant = "primary" }) {
+function LinkButton({ href, label, variant = "primary", icon }) {
   return RawElement(
     "a",
     {
@@ -1548,8 +1548,60 @@ function LinkButton({ href, label, variant = "primary" }) {
       target: "_blank",
       rel: "noreferrer",
       className: `doc-button doc-button-${variant}`,
+      "aria-label": label,
+      title: label,
     },
-    [label],
+    [icon],
+  );
+}
+
+function BrandIcon({ brand }) {
+  if (brand === "github") {
+    return RawElement("img", {
+      className: "brand-icon brand-icon-github",
+      src: "/github-mark.svg",
+      alt: "",
+      width: 22,
+      height: 22,
+      "aria-hidden": "true",
+    });
+  }
+
+  return RawElement(
+    "svg",
+    {
+      className: "brand-icon brand-icon-npm",
+      viewBox: "0 0 48 24",
+      width: 42,
+      height: 21,
+      role: "img",
+      "aria-hidden": "true",
+      focusable: "false",
+    },
+    [
+      RawElement("rect", {
+        x: 1,
+        y: 3,
+        width: 46,
+        height: 18,
+        rx: 2,
+        fill: "currentColor",
+      }),
+      RawElement(
+        "text",
+        {
+          x: 24,
+          y: 17,
+          textAnchor: "middle",
+          fill: "#fff",
+          fontFamily: "Georgia, serif",
+          fontSize: 15,
+          fontWeight: 700,
+          letterSpacing: "-1",
+        },
+        ["npm"],
+      ),
+    ],
   );
 }
 
@@ -2019,11 +2071,13 @@ function TopBar() {
             href: "https://www.npmjs.com/package/@neuralumina/lumina-ui",
             label: "npm",
             variant: "secondary",
+            icon: BrandIcon({ brand: "npm" }),
           }),
           LinkButton({
             href: "https://github.com/NeuraLumina/LuminaUI",
             label: "GitHub",
             variant: "primary",
+            icon: BrandIcon({ brand: "github" }),
           }),
         ]),
       ],
